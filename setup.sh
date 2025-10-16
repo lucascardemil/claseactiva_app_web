@@ -38,14 +38,17 @@ sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=7txpjtQCkwnx\\./' .env || echo 'DB_PASSWOR
 
 # Esperar a que MySQL responda y ejecutar composer + migraciones con reintentos
 echo "Esperando a que MySQL responda (desde el contenedor app) y ejecutando composer + migrate..."
+# ...existing code...
 docker exec -it laravel-vue-app bash -lc "\
 TRIES=0; MAX=40; until mysqladmin ping -h db -u root -proot --silent >/dev/null 2>&1 || [ \$TRIES -ge \$MAX ]; do TRIES=\$((TRIES+1)); printf '.'; sleep 3; done; \
 if [ \$TRIES -ge \$MAX ]; then echo 'MySQL no listo desde app: revisa docker compose logs db'; exit 1; fi; \
 composer install --no-interaction --prefer-dist --optimize-autoloader || true; \
 php artisan key:generate || true; \
 php artisan migrate --force || true; \
+php artisan db:seed --force || true; \
 php artisan storage:link || true; \
 php artisan config:clear && php artisan cache:clear && php artisan route:clear && php artisan view:clear"
+# ...existing code...
 
 # Ajustar permisos (intentar chown, luego chmod 775, fallback chmod 777 si es necesario)
 echo "Ajustando permisos en storage y bootstrap/cache..."
