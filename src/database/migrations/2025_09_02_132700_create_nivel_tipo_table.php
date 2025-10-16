@@ -13,12 +13,12 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('eje_objetivo_aprendizaje', function (Blueprint $table) {
+        Schema::create('nivel_tipo', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('id_eje');
-            $table->unsignedBigInteger('id_objetivo_aprendizaje');
-            $table->foreign('id_eje')->references('id_eje')->on('ejes');
-            $table->foreign('id_objetivo_aprendizaje')->references('id_objetivo_aprendizaje')->on('objetivos_aprendizaje');
+            $table->unsignedBigInteger('id_nivel');
+            $table->unsignedBigInteger('id_tipo');
+            $table->foreign('id_nivel')->references('id')->on('niveles');
+            $table->foreign('id_tipo')->references('id')->on('tipos_ensenanza');
             $table->timestamps();
         });
     }
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('eje_objetivo_aprendizaje');
+        Schema::dropIfExists('nivel_tipo');
     }
 };

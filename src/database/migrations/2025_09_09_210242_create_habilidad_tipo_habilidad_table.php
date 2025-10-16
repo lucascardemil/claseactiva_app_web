@@ -13,12 +13,12 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('habilidad_objetivo_aprendizaje', function (Blueprint $table) {
+        Schema::create('habilidad_tipo_habilidad', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('id_habilidad');
-            $table->unsignedBigInteger('id_objetivo_aprendizaje');
-            $table->foreign('id_habilidad')->references('id_habilidad')->on('habilidades');
-            $table->foreign('id_objetivo_aprendizaje')->references('id_objetivo_aprendizaje')->on('objetivos_aprendizaje');
+            $table->unsignedBigInteger('id_tipo_habilidad');
+            $table->foreign('id_habilidad')->references('id')->on('habilidades');
+            $table->foreign('id_tipo_habilidad')->references('id')->on('tipos_habilidad');
             $table->timestamps();
         });
     }
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('habilidad_objetivo_aprendizaje');
+        Schema::dropIfExists('habilidad_tipo_habilidad');
     }
 };

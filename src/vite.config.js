@@ -17,4 +17,14 @@ export default defineConfig({
             '@': '/resources/js',
         }
     },
+    server: {
+        host: '0.0.0.0',
+        port: 5173,
+        hmr: {
+            host: 'localhost', // fuerza al cliente a conectarse a localhost
+            port: 5173,
+            protocol: 'ws'
+        }
+    }
+
 });
